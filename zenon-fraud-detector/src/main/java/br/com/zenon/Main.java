@@ -15,5 +15,14 @@ public class Main {
 
         IO.println(t1);
         IO.println(t2);
+
+        var ing = new TransactionIngestor();
+        var lista = ing.readOldSchool("data/paysim dataset.csv");
+        IO.println(lista.size());
+        lista.stream().limit(10).forEach(IO::println);
+
+        var lista2 = ing.read("data/paysim dataset.csv");
+        IO.println(lista2.size());
+        lista2.stream().limit(10).forEach(IO::println);
     }
 }
