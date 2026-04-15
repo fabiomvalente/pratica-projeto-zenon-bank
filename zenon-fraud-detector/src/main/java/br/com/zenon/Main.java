@@ -1,6 +1,8 @@
 package br.com.zenon;
 
 import java.math.BigDecimal;
+import java.util.List;
+import java.util.Map;
 
 public class Main {
 
@@ -12,21 +14,50 @@ public class Main {
         var t2 = new Transaction(743, TransactionType.CASH_OUT, new BigDecimal("850002.52"),
                 new TransactionCustomer("C1280323807", new BigDecimal("850002.52"), new BigDecimal("0.0")),
                 new TransactionCustomer("C873221189", new BigDecimal("6510099.11"), new BigDecimal("7360101.63")), true, false);
-
+        // Imporime os objetos
         IO.println(t1);
         IO.println(t2);
         IO.println("*".repeat(80));
-        var ing = new TransactionIngestor();
-        var lista = ing.readOldSchool("data/paysim dataset.csv");
+        // Lista usando métodos obsoletos (io)
+        var transactions = new TransactionIngestor();
+        var lista = transactions.readOldSchool("data/paysim dataset.csv");
         IO.println(lista.size());
         lista.stream().limit(10).forEach(IO::println);
         IO.println("-".repeat(20));
-        var lista2 = ing.read("data/paysim dataset.csv");
+        // Lista usando métodos modernos (NIO)
+        var lista2 = transactions.read("data/paysim dataset.csv",100);
         IO.println(lista2.size());
         lista2.stream().limit(10).forEach(IO::println);
         IO.println("=".repeat(80));
-        var lista3 = ing.read("data/paysim_with_bad_data.csv");
+        // Lista com tratamento de erros
+        var lista3 = transactions.read("data/paysim_with_bad_data.csv", 100);
         IO.println(lista3.size());
         lista3.forEach(IO::println);
+        // Lista 50000 itens para filtros, somas etc.
+        var lista4 = transactions.read("data/paysim dataset.csv", 50000);
+        var fraudAnalyser = new FraudAnalyzer(lista4);
+        // Contagem de fraudes
+        var fraudCount = fraudAnalyser.countFrauds();
+        IO.println("-".repeat(80));
+        IO.println(String.format("Total de fraudes: %s", fraudCount));
+        // Top 5 fraudes de maior valor
+        int limitFraudCount = 5;
+        List<BigDecimal> highestFraudsAmounts = fraudAnalyser.topValueFraudsAmounts(limitFraudCount);
+        IO.println(String.format("Top %d fraudes de maior valor:", limitFraudCount));
+        highestFraudsAmounts.forEach(amount -> IO.println(" - %12.2f".formatted(amount)));
+        // Top 5 clientes suspeitos
+        IO.println("-".repeat(80));
+        List<String> names = fraudAnalyser.topSuspiciousClients(limitFraudCount);
+        IO.println(String.format("Top %d clientes suspeitos:", limitFraudCount));
+        names.forEach(client -> IO.println(" - " + client));
+        IO.println("-".repeat(80));
+        // Calcule o prejuízo total causado pelas fraudes
+        BigDecimal totalFraudLoss = fraudAnalyser.calculateTotalFraudeLoss();
+        IO.println(String.format("Prejuízo total: %12.2f", totalFraudLoss));
+        IO.println("-".repeat(80));
+        Map<TransactionType, Long> fraudCountByTypes = fraudAnalyser.countFraudsByType();
+        IO.println("Fraudes por tipo: ");
+        fraudCountByTypes.forEach(((TransactionType type, Long count) ->
+                IO.println(String.format(" - %-12s -> %-12d", type, count))));
     }
 }

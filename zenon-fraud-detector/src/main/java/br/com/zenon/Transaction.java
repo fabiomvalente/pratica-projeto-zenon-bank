@@ -15,4 +15,5 @@ public record Transaction(int step, TransactionType type, BigDecimal amount, Tra
         if (step < 1) throw new IllegalArgumentException("O valor de 'step' deve ser maior que 0. Valor lido: " + step);
         if (amount.signum() < 0) throw new IllegalArgumentException("O valor de 'amount' deve ser maior que 0. Valor lido: " + amount);
     }
+
 }

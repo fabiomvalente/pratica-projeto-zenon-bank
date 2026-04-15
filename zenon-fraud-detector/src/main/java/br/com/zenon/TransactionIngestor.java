@@ -47,13 +47,13 @@ public class TransactionIngestor {
         return null;
     }
 
-    public List<Transaction> read(String fileName) {
+    public List<Transaction> read(String fileName, int numeroLinhas) {
         Path path = Path.of(fileName);
         try {
             List<String> lines = Files.readAllLines(path);
             return lines.stream()
                     .skip(1)
-                    .limit(1000)
+                    .limit(numeroLinhas)
                     .map(this::parseOptionalTransaction)
                     .filter(Optional::isPresent)
                     .map(Optional::get)
@@ -80,4 +80,12 @@ public class TransactionIngestor {
         return Optional.empty();
     }
 
+    private void CarregarDados(int numeroLinhas) {
+        List<Transaction> transactions = new ArrayList<>();
+        for (int i = 0; i < numeroLinhas; i++) {
+            transactions.add(new Transaction(i, TransactionType.PAYMENT, new BigDecimal("9839.64"),
+                    new TransactionCustomer("C1231006815", new BigDecimal("170136.0"), new BigDecimal("160296.36")),
+                    new TransactionCustomer("M1979787155", new BigDecimal("0.0"), new BigDecimal("0.0")), false, false));
+        }
+    }
 }
