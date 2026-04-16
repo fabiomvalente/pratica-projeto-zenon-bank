@@ -7,7 +7,7 @@ import java.util.Map;
 public class Main {
 
     void main() {
-        var t1 = new Transaction(1, TransactionType.PAYMENT, new BigDecimal("9839.64"),
+        /*var t1 = new Transaction(1, TransactionType.PAYMENT, new BigDecimal("9839.64"),
                 new TransactionCustomer("C1231006815", new BigDecimal("170136.0"), new BigDecimal("160296.36")),
                 new TransactionCustomer("M1979787155", new BigDecimal("0.0"), new BigDecimal("0.0")), false, false);
 
@@ -17,10 +17,10 @@ public class Main {
         // Imporime os objetos
         IO.println(t1);
         IO.println(t2);
-        IO.println("*".repeat(80));
+        IO.println("*".repeat(80));*/
         // Lista usando métodos obsoletos (io)
         var transactions = new TransactionIngestor();
-        var lista = transactions.readOldSchool("data/paysim dataset.csv");
+        /*var lista = transactions.readOldSchool("data/paysim dataset.csv");
         IO.println(lista.size());
         lista.stream().limit(10).forEach(IO::println);
         IO.println("-".repeat(20));
@@ -34,7 +34,7 @@ public class Main {
         IO.println(lista3.size());
         lista3.forEach(IO::println);
         // Lista 50000 itens para filtros, somas etc.
-        var lista4 = transactions.read("data/paysim dataset.csv", 50000);
+        var lista4 = transactions.read("data/paysim dataset.csv", 50_000);
         var fraudAnalyser = new FraudAnalyzer(lista4);
         // Contagem de fraudes
         var fraudCount = fraudAnalyser.countFrauds();
@@ -58,6 +58,32 @@ public class Main {
         Map<TransactionType, Long> fraudCountByTypes = fraudAnalyser.countFraudsByType();
         IO.println("Fraudes por tipo: ");
         fraudCountByTypes.forEach(((TransactionType type, Long count) ->
-                IO.println(String.format(" - %-12s -> %-12d", type, count))));
+                IO.println(String.format(" - %-12s -> %-12d", type, count))));*/
+        TransactionRepository listRepository;
+
+        IO.println("*".repeat(150));
+        var lista5 = transactions.read("data/paysim dataset.csv", 100_000);
+        listRepository = new TransactionListRepository(lista5);
+        String var1 = "C1231006815";
+        listRepository.findByOriginName(var1)
+                .ifPresentOrElse(IO::println, () -> IO.println("Transação não encontrada : " + var1));
+        String var2 = "C12345";
+        listRepository.findByOriginName(var2)
+                .ifPresentOrElse(IO::println, () -> IO.println("Transação não encontrada : " + var2));
+
+        long startTime = System.nanoTime();
+        String var3 = "C1868032458";
+        listRepository.findByOriginName(var3)
+                .ifPresentOrElse(IO::println, () -> IO.println("Transação não encontrada : " + var3));
+        long endTime = System.nanoTime();
+        IO.println("Tempo de pesquisa: - usando List (ms) " + (endTime - startTime) / 1_000_000.0 + "s");
+
+        listRepository = new TransactionMapRepository(lista5);
+        startTime = System.nanoTime();
+        listRepository.findByOriginName(var3)
+                .ifPresentOrElse(IO::println, () -> IO.println("Transação não encontrada : " + var2));
+        endTime = System.nanoTime();
+        IO.println("Tempo de pesquisa: - usando Map (ms) " + (endTime - startTime) / 1_000_000.0 + "s");
+
     }
 }

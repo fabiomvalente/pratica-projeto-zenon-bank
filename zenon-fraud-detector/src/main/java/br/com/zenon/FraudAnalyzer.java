@@ -36,7 +36,7 @@ public class FraudAnalyzer {
 
     public List<String> topSuspiciousClients(int limitFraudCount) {
         return orderValuesStream()
-                .map( transaction -> transaction.origin().nameOrig())
+                .map( transaction -> transaction.origin().name())
                 .limit(limitFraudCount)
                 .toList();
 
