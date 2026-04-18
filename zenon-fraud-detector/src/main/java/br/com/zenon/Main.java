@@ -6,7 +6,7 @@ import java.util.Map;
 
 public class Main {
 
-    void main() {
+    void main(String[] args) {
         /*var t1 = new Transaction(1, TransactionType.PAYMENT, new BigDecimal("9839.64"),
                 new TransactionCustomer("C1231006815", new BigDecimal("170136.0"), new BigDecimal("160296.36")),
                 new TransactionCustomer("M1979787155", new BigDecimal("0.0"), new BigDecimal("0.0")), false, false);
@@ -85,5 +85,8 @@ public class Main {
         endTime = System.nanoTime();
         IO.println("Tempo de pesquisa: - usando Map (ms) " + (endTime - startTime) / 1_000_000.0 + "s");
 
+        if (args.length > 0) {
+            IO.println("Argumentos: " + String.join(" ", args));
+        }
     }
 }

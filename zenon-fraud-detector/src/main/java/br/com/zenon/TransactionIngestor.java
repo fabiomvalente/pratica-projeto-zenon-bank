@@ -80,12 +80,4 @@ public class TransactionIngestor {
         return Optional.empty();
     }
 
-    private void CarregarDados(int numeroLinhas) {
-        List<Transaction> transactions = new ArrayList<>();
-        for (int i = 0; i < numeroLinhas; i++) {
-            transactions.add(new Transaction(i, TransactionType.PAYMENT, new BigDecimal("9839.64"),
-                    new TransactionCustomer("C1231006815", new BigDecimal("170136.0"), new BigDecimal("160296.36")),
-                    new TransactionCustomer("M1979787155", new BigDecimal("0.0"), new BigDecimal("0.0")), false, false));
-        }
-    }
 }
