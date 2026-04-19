@@ -8,6 +8,8 @@ import java.util.stream.Stream;
 
 public class TransactionReport {
 
+	public TransactionReport() {}
+
 	private record ReportTransaction(BigDecimal amount, boolean isFraud) {
 	}
 
@@ -29,8 +31,6 @@ public class TransactionReport {
 					totalAmount.add(other.totalAmount));
 		}
 	}
-
-	public TransactionReport() {}
 
 	public Statistics generateReport(String filename) {
 		Path path = Path.of(filename);
