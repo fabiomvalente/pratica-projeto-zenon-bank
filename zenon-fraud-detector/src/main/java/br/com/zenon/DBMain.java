@@ -22,7 +22,7 @@ public class DBMain{
 		IO.println(transactions.size());
 		transactions.forEach(repository::save);
 		long endTime = System.nanoTime();
-		IO.println("Tempo de inserção dos 10.000 registros: - BD (ms) " + (endTime - startTimeSQL) / 1_000_000.0 + "s");
+		IO.println("Tempo de inserção dos 10.000 registros: - BD " + Utils.converte_imprime_tempo_em_segundos(startTimeSQL, endTime));
 
 		// String var3 = "C1868032458";
 		// repository.findByOriginName(var3)
@@ -32,6 +32,12 @@ public class DBMain{
 				.ifPresentOrElse(IO::println, () -> IO.println("Transação não encontrada : C1231006815"));
 		repository.findByOriginName("C12345")
 				.ifPresentOrElse(IO::println, () -> IO.println("Transação não encontrada : C12345"));
+/*(
+		10000
+		Iniciando adição dos registros no banco de dados
+		Tempo de ingestão dos 10.000 registros: - BD (ms) 30935.6398s
 
+		Process finished with exit code 0
+*/
 	}
 }
