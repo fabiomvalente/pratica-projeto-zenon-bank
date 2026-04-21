@@ -1,4 +1,4 @@
-package analysis;
+package br.com.zenon.analysis;
 
 import br.com.zenon.model.Transaction;
 import br.com.zenon.model.TransactionType;
