@@ -1,8 +1,13 @@
-package br.com.zenon;
+package br.com.zenon.app;
 
-import java.math.BigDecimal;
-import java.util.List;
-import java.util.Map;
+// import java.math.BigDecimal;
+// import java.util.List;
+// import java.util.Map;
+
+import br.com.zenon.ingestion.TransactionIngestor;
+import br.com.zenon.repository.TransactionListRepository;
+import br.com.zenon.repository.TransactionMapRepository;
+import br.com.zenon.repository.TransactionRepository;
 
 public class Main {
 
@@ -14,7 +19,7 @@ public class Main {
         var t2 = new Transaction(743, TransactionType.CASH_OUT, new BigDecimal("850002.52"),
                 new TransactionCustomer("C1280323807", new BigDecimal("850002.52"), new BigDecimal("0.0")),
                 new TransactionCustomer("C873221189", new BigDecimal("6510099.11"), new BigDecimal("7360101.63")), true, false);
-        // Imporime os objetos
+        // Imprime os objetos
         IO.println(t1);
         IO.println(t2);
         IO.println("*".repeat(80));*/

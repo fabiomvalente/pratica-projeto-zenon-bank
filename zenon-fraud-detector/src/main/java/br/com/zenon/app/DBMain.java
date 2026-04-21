@@ -1,6 +1,11 @@
-package br.com.zenon;
+package br.com.zenon.app;
 
-import java.math.BigDecimal;
+import br.com.zenon.ingestion.TransactionIngestor;
+import br.com.zenon.config.ConnectionFactory;
+import br.com.zenon.model.Transaction;
+import br.com.zenon.repository.TransactionSQLRepository;
+import br.com.zenon.util.Utils;
+
 import java.util.List;
 
 public class DBMain{

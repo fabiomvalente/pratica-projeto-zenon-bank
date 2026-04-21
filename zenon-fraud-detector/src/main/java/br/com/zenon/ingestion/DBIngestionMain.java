@@ -1,4 +1,7 @@
-package br.com.zenon;
+package br.com.zenon.ingestion;
+
+import br.com.zenon.repository.TransactionSQLRepository;
+import br.com.zenon.util.Utils;
 
 public class DBIngestionMain {
 

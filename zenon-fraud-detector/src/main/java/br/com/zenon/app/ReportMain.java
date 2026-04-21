@@ -1,6 +1,7 @@
-package br.com.zenon;
+package br.com.zenon.app;
 
-import br.com.zenon.TransactionReport.Statistics;
+import br.com.zenon.report.TransactionReport;
+import br.com.zenon.report.TransactionReport.Statistics;
 
 import java.text.NumberFormat;
 import java.util.Locale;

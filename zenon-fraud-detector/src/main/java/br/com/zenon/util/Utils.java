@@ -1,4 +1,4 @@
-package br.com.zenon;
+package br.com.zenon.util;
 
 public class Utils {
 

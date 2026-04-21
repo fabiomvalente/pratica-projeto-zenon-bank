@@ -1,4 +1,8 @@
-package br.com.zenon;
+package br.com.zenon.ingestion;
+
+import br.com.zenon.model.Transaction;
+import br.com.zenon.model.TransactionCustomer;
+import br.com.zenon.model.TransactionType;
 
 import java.io.FileInputStream;
 import java.math.BigDecimal;
