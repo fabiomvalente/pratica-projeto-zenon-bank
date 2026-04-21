@@ -21,7 +21,7 @@ public class DBIngestionMain {
 		// repository.saveAll(transactions);
 
 		long endTime = System.nanoTime();
-		IO.println("Tempo de ingestão dos %d registros no BD em %s".formatted(transactionIngestor.transactions.size(), Utils.converte_imprime_tempo_em_segundos(startTimeSQL, endTime)));
+		IO.println("Tempo de ingestão de todos registros no BD em %s".formatted(Utils.converte_imprime_tempo_em_segundos(startTimeSQL, endTime)));
 
 /*      Sem mudar autocommit
 		Lendo arquivo CSV

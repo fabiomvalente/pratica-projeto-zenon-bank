@@ -9,19 +9,20 @@ import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Semaphore;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 public class EfficientTransactionIngestor {
 
-    public static final int FRAUD_LIMIT = 10_000;
-    public static final int LINE_BATCH_SIZE = 5_000;
+    public static final int LINE_BATCH_SIZE = 2_500;
 
-    List<Transaction> transactions = new ArrayList<>();
+    private final Semaphore dbPermits = new Semaphore(100);
 
     public void readAsBatch(String filename, Consumer<List<Transaction>> batchConsumer) {
         Path path = Path.of(filename);
-        try (ExecutorService executor = Executors.newFixedThreadPool(10);
+        // try (ExecutorService executor = Executors.newFixedThreadPool(10);
+        try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor();
              Stream<String> lines = Files.lines(path).skip(1) ){  //.limit(FRAUD_LIMIT)
             var iterator = lines.iterator();
             List<String> lineBatch = new ArrayList<>(LINE_BATCH_SIZE);
@@ -54,7 +55,17 @@ public class EfficientTransactionIngestor {
                 .filter(Optional::isPresent)
                 .map(Optional::get)
                 .toList();
-        batchConsumer.accept(transactionBatch);
+        try {
+            // Usando Sermáforo para validar equivalência com Threads reais - Neste cenário, não compensa
+            dbPermits.acquire();
+            try {
+                batchConsumer.accept(transactionBatch);
+            } finally {
+                dbPermits.release();
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     public void readAsStream(String fileName, Consumer<Transaction> consumer) {
